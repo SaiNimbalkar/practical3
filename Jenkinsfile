@@ -6,14 +6,15 @@ pipeline {
         stage('Build') {
             steps {
                 echo "Building Docker Image..."
-                sh 'docker build -t flask-deploy-app .'
+                
+                bat 'docker build -t flask-deploy-app .'
             }
         }
 
         stage('Test') {
             steps {
                 echo "Running Tests inside Docker..."
-                sh 'docker run --rm flask-deploy-app pytest'
+                bat 'docker run --rm flask-deploy-app pytest'
             }
         }
 
@@ -21,10 +22,10 @@ pipeline {
             steps {
                 echo "Deploying Container..."
 
-                sh 'docker stop flask-container || true'
-                sh 'docker rm flask-container || true'
+                bat 'docker stop flask-container || true'
+                bat 'docker rm flask-container || true'
 
-                sh 'docker run -d -p 5000:5000 --name flask-container flask-deploy-app'
+                bat 'docker run -d -p 5000:5000 --name flask-container flask-deploy-app'
             }
         }
     }
